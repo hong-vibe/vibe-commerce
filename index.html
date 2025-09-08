@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Avada Vegan Store</title>
+<style>
+  :root{
+    --green:#6fb02f;
+    --dark:#111;
+    --muted:#777;
+    --bg:#fff7f2;
+    --card:#ffffff;
+    --accent:#f6a623;
+    --radius:12px;
+    --shadow: 0 6px 18px rgba(22,22,22,0.08);
+    --border: rgba(34,34,34,0.06);
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--dark);background:linear-gradient(#fff,#fff);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* Top bar */
+  .topbar{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:14px 28px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:60;
+  }
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--green)}
+  .logo .leaf{width:18px;height:18px;background:var(--green);border-radius:3px;box-shadow:inset 0 -3px rgba(0,0,0,0.06)}
+  .search{flex:1;display:flex;align-items:center;gap:8px}
+  .search input{
+    width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--border);outline:none;
+  }
+  .icons{display:flex;gap:12px;align-items:center}
+  .menu-btn{display:none;padding:10px;border-radius:8px;background:transparent;border:1px solid var(--border)}
+
+  /* Nav green bar */
+  .navbar{
+    background:var(--green);
+    color:#fff;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{color:#fff;font-weight:600}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    background-image: url('https://images.unsplash.com/photo-1508747703725-7197a3b7b6d6?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;background-position:center;
+    padding:84px 18px 64px;color:#fff;text-align:center;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.45));
+  }
+  .hero-inner{position:relative;max-width:1100px;margin:0 auto;z-index:2}
+  .hero h1{font-size:44px;margin:0 0 8px;font-weight:800;letter-spacing:-0.02em}
+  .hero p{margin:0 0 22px;color:rgba(255,255,255,0.95);font-size:18px}
+  .hero .ctas{display:inline-flex;gap:12px}
+
+  .btn{
+    padding:12px 20px;border-radius:8px;font-weight:700;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary{background:var(--accent);color:#111;box-shadow:0 6px 18px rgba(246,166,35,0.14)}
+  .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.35);color:#fff}
+
+  /* Features */
+  .features{background:#fff;padding:28px 18px;display:flex;justify-content:center}
+  .features .grid{max-width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+  .feature{background:var(--bg);padding:22px;border-radius:12px;text-align:center;border:1px solid var(--border)}
+  .feature h4{margin:8px 0 4px}
+  .feature p{margin:0;color:var(--muted);font-size:14px}
+
+  /* Categories */
+  .categories{padding:34px 18px;background:#fff}
+  .cat-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .cat{background:linear-gradient(180deg,#fff,#fff);border-radius:12px;padding:10px;border:1px solid var(--border);overflow:hidden}
+  .cat img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+  .cat h5{text-align:left;margin:10px 6px 0;font-weight:700}
+
+  /* New arrivals */
+  .section-title{text-align:center;margin:48px 0 18px;font-size:28px;font-weight:800}
+  .products{max-width:1100px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .card-img{width:100%;height:200px;border-radius:10px;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid var(--border)}
+  .price{font-weight:800;color:var(--accent);margin-top:8px}
+  .meta{color:var(--muted);font-size:13px}
+  .card .add{margin-top:auto}
+  .add button{width:100%;padding:12px;border-radius:10px;background:white;border:1px solid var(--border);font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer}
+  .badge-sale{position:absolute;left:12px;top:12px;background:#8a2be2;color:white;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px}
+
+  /* Footer */
+  footer{padding:28px;color:var(--muted);text-align:center;font-size:14px}
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .products{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:36px}
+  }
+  @media (max-width:700px){
+    .topbar{padding:10px}
+    .search{display:none}
+    .menu-btn{display:inline-flex}
+    .navbar{flex-direction:column;gap:8px;align-items:flex-start;padding:12px}
+    .nav-links{display:none}
+    .hero{padding:48px 12px}
+    .cat-grid{grid-template-columns:1fr}
+    .features .grid{grid-template-columns:1fr}
+    .products{grid-template-columns:1fr}
+    .hero h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top: Logo + Search + icons -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="leaf" aria-hidden="true"></div>
+      <div>
+        <div style="font-size:14px;color:var(--muted);font-weight:600">Avada</div>
+        <div style="font-size:16px">VEGAN STORE</div>
+      </div>
+    </div>
+
+    <div class="search" role="search" aria-label="search products">
+      <input type="search" placeholder="Search products ..." />
+    </div>
+
+    <div class="icons">
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" aria-label="account">👤</a>
+        <a href="#" aria-label="cart">🛒 <span id="cartCount" style="font-weight:700;margin-left:6px">0</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Green navbar -->
+  <div class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-left" style="display:flex;gap:12px;align-items:center">
+      <div style="background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;font-weight:700">CATEGORIES ▾</div>
+      <nav class="nav-links" aria-label="pages">
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Hot Deals ▾</a>
+        <a href="#">News</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="background:rgba(255,255,255,0.12);padding:8px;border-radius:999px">📞</span>
+        <div style="font-weight:700">Order by phone <div style="font-size:14px">+1 800 555 5555</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 id="hero-title">Organic Vegan Lifestyle</h1>
+      <p>Get into the Plant-Powered world!</p>
+      <div class="ctas">
+        <button class="btn btn-primary" onclick="scrollToSection('products')">All Products →</button>
+        <button class="btn btn-outline" onclick="alert('Learn more clicked')">Learn More →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" aria-label="features">
+    <div class="grid">
+      <div class="feature">
+        <div style="font-size:28px">🚚</div>
+        <h4>Fastest Delivery</h4>
+        <p>Donec eget vestibulum quam</p>
+      </div>
+      <div class="feature">
+        <div style="font-size:28px">💎</div>
+        <h4>Quality Products</h4>
+        <p>Carefully selected ingredients</p>
+      </div>
+      <div class="feature">
+        <div style="font-size:28px">🔒</div>
+        <h4>Secure Payments</h4>
+        <p>Safe checkout and privacy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" aria-label="categories">
+    <div class="cat-grid">
+      <div class="cat">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=800&auto=format&fit=crop" alt="Vegan Food & Drink">
+        <h5>Vegan Food & Drink</h5>
+      </div>
+      <div class="cat">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop" alt="Grocery">
+        <h5>Vegan Grocery Items</h5>
+      </div>
+      <div class="cat">
+        <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=800&auto=format&fit=crop" alt="Fitness">
+        <h5>Fitness & Nutrition</h5>
+      </div>
+      <div class="cat">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" alt="Beauty">
+        <h5>Vegan Beauty & Care</h5>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <main aria-label="new arrivals">
+    <h2 class="section-title">Shop New Arrivals</h2>
+
+    <section id="products" class="products" aria-live="polite">
+      <!-- Card 1 -->
+      <article class="card" role="article" aria-labelledby="p1">
+        <div style="position:relative">
+          <div class="badge-sale">Sale!</div>
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1559628233-2c3bcb1f0f8b?q=80&w=1200&auto=format&fit=crop" alt="Fresh Organic Cake"></div>
+        </div>
+        <div class="meta" style="font-size:13px"><span class="tag">Vegan Food & Drinks</span></div>
+        <h3 id="p1" style="margin:6px 0 0">Fresh Organic Cake</h3>
+        <p class="meta">Every bite fills with sweet delight</p>
+        <div class="price">$7.00 <span style="text-decoration:line-through;color:#bdbdbd;margin-left:8px">$9.00</span> <span style="background:#ffe7d6;color:#b35b00;padding:4px 6px;border-radius:6px;font-weight:700;margin-left:8px">22% Off</span></div>
+        <div class="add"><button onclick="addToCart('Fresh Organic Cake')">🛒 Add To Cart</button></div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" role="article" aria-labelledby="p2">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" alt="Vegan Diet Shake"></div>
+        <div class="meta" style="font-size:13px"><span class="tag">Fitness & Nutrition</span></div>
+        <h3 id="p2" style="margin:6px 0 0">Vegan Diet Shake</h3>
+        <p class="meta">Complete diet and nutrition for all</p>
+        <div class="price">$26.00 – $34.00</div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="alert('Flavor: Caramel')">Caramel</button>
+          <button onclick="alert('Flavor: Vanilla')">Vanilla</button>
+        </div>
+        <div class="add"><button onclick="addToCart('Vegan Diet Shake')">🛒 Add To Cart</button></div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" role="article" aria-labelledby="p3">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1549921296-3a6e28f7d5b2?q=80&w=1200&auto=format&fit=crop" alt="Leather Vegan Bag"></div>
+        <div class="meta" style="font-size:13px"><span class="tag">Clothes & Accessories</span></div>
+        <h3 id="p3" style="margin:6px 0 0">Leather Vegan Bag</h3>
+        <p class="meta">100% authentic leather quality (vegan)</p>
+        <div class="price">$16.00</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="meta">Color</div>
+          <div style="display:flex;gap:8px;margin-left:8px">
+            <div style="width:14px;height:14px;border-radius:50%;background:#a85b4b;border:2px solid #fff"></div>
+            <div style="width:14px;height:14px;border-radius:50%;background:#f08fbf;border:2px solid #fff"></div>
+            <div style="width:14px;height:14px;border-radius:50%;background:#ffd07a;border:2px solid #fff"></div>
+          </div>
+        </div>
+        <div class="add"><button onclick="addToCart('Leather Vegan Bag')">🛒 Add To Cart</button></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <strong>Avada Vegan Store</strong> — Modern e-commerce for plant-based lifestyle
+  </footer>
+
+<script>
+  // Simple interactions for the demo
+  const cartCountEl = document.getElementById('cartCount');
+  let cartCount = 0;
+
+  function addToCart(name){
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    // lightweight UX feedback
+    const tmp = document.createElement('div');
+    tmp.textContent = `"${name}" added to cart`;
+    tmp.style.position='fixed';
+    tmp.style.right='16px';
+    tmp.style.bottom='16px';
+    tmp.style.background='#111';
+    tmp.style.color='white';
+    tmp.style.padding='10px 14px';
+    tmp.style.borderRadius='10px';
+    tmp.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)';
+    document.body.appendChild(tmp);
+    setTimeout(()=> tmp.remove(),2000);
+  }
+
+  function scrollToSection(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  // Mobile menu toggle (demo)
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle?.addEventListener('click', ()=>{
+    const nav = document.querySelector('.nav-links');
+    if(!nav) return;
+    const isHidden = getComputedStyle(nav).display === 'none';
+    nav.style.display = isHidden ? 'flex' : 'none';
+    nav.style.flexDirection = 'column';
+    nav.style.background = 'transparent';
+  });
+
+</script>
+
+</body>
+</html>
